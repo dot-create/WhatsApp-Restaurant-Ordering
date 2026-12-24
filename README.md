@@ -1,6 +1,6 @@
-# Slice & Fire — WhatsApp-First Restaurant Ordering & Automation Platform
+# WhatsApp Restaurant Ordering & Kitchen Automation
 
-> A self-hosted direct-ordering platform for independent restaurants, combining conversational commerce, mobile web ordering and kitchen operations.
+> A self-hosted direct-ordering platform for independent restaurants, combining conversational commerce, mobile web ordering and kitchen operations. Slice & Fire is the demonstration restaurant.
 >
 > This repository is a documentation and product demonstration showcase. Application source code is not publicly included.
 
@@ -13,7 +13,7 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
-![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/a4aa58445cbea6c859622f98d86132b583a3bb7b/assets/product-workflow.svg)
+![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/a4aa58445cbea6c859622f98d86132b583a3bb7b/assets/product-workflow.svg)
 
 [Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Mobile web cart](#mobile-web-cart) · [Kitchen dashboard](#kitchen-dashboard) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
@@ -55,17 +55,17 @@ The following illustrations reproduce the documented [conversation examples](#co
 
 #### Path A1 — Guided ordering
 
-![Path A1 — complete guided WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-workflow.svg)
+![Path A1 — complete guided WhatsApp ordering conversation](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-workflow.svg)
 
 #### Path A2 — Free-text ordering
 
-![Path A2 — complete free-text WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-free-text.svg)
+![Path A2 — complete free-text WhatsApp ordering conversation](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-free-text.svg)
 
 The free-text parser is rule-based, not LLM-powered. Optional location pins, returning-customer shortcuts, order updates and staff handoff are available where applicable.
 
 ### Mobile web cart
 
-![Path B — mobile checkout from WhatsApp link to order #43 confirmation](https://github.com/dot-create/Fire-Slice/raw/7643e960604a8ac0d0cbf776f416b0202d00bd42/assets/mobile-web-cart-workflow.svg)
+![Path B — mobile checkout from WhatsApp link to order #43 confirmation](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/7643e960604a8ac0d0cbf776f416b0202d00bd42/assets/mobile-web-cart-workflow.svg)
 
 **Path B — from WhatsApp to web checkout.** The customer receives a tokenized link, builds a live cart, enters pickup or delivery details and submits the order. The server checks token validity, authoritative menu prices and delivery eligibility. On success, it records the order, consumes the single-use link and sends a WhatsApp confirmation; the order appears in the kitchen dashboard. The illustration uses the same example as [Path B below](#conversation-examples).
 
@@ -81,7 +81,7 @@ The free-text parser is rule-based, not LLM-powered. Optional location pins, ret
 
 #### Kitchen dashboard
 
-![Kitchen dashboard — order #42 from New to Preparing to Done, plus separate human handoff](https://github.com/dot-create/Fire-Slice/raw/e01dd4a5fe3a55886b4b80f824f6793f066747c6/assets/kitchen-dashboard-workflow.svg)
+![Kitchen dashboard — order #42 from New to Preparing to Done, plus separate human handoff](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/e01dd4a5fe3a55886b4b80f824f6793f066747c6/assets/kitchen-dashboard-workflow.svg)
 
 The kitchen dashboard is the shared operational view for chat and web orders. Staff authenticate using HTTP Basic auth; the interface polls for updates every five seconds.
 
@@ -97,7 +97,7 @@ A separate handoff pane handles `HELP` requests and two-way staff replies while 
 
 Customers choose either conversational ordering inside WhatsApp or a mobile web form opened from a single-use link. Both paths converge on the same order management workflow.
 
-![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/e1a67a76e43e51ab377f27fec838340d275967b6/assets/complete-order-flow.svg)
+![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/e1a67a76e43e51ab377f27fec838340d275967b6/assets/complete-order-flow.svg)
 
 ### Conversation examples
 
@@ -251,7 +251,7 @@ Bot: [Resumes automated ordering]
 
 ## Architecture
 
-![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/44d723067f8f3324508815f743da1aeb870e81b8/assets/system-architecture.svg)
+![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/44d723067f8f3324508815f743da1aeb870e81b8/assets/system-architecture.svg)
 
 A single Node.js process uses SQLite in write-ahead logging (WAL) mode to persist sessions, orders, web-order tokens and handoff conversations. The framework-free frontend and prepared SQL statements minimize dependency and infrastructure overhead. No Redis, separate message broker, ORM or frontend build step is required by the current design.
 
