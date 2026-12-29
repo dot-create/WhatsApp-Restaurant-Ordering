@@ -21,9 +21,9 @@
 
 Watch the updated 44-second Slice & Fire demonstration, showing the WhatsApp ordering experience and kitchen automation.
 
-[![Open the Slice & Fire product demo](assets/product-demo-preview.jpg)](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/refs/heads/main/assets/product-demo.mp4)
+https://github.com/user-attachments/assets/d80bd587-20d7-432c-a6e9-d8e6e93460b8
 
-[Open or download the demo MP4 (1440 × 1080, 44 seconds)](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/refs/heads/main/assets/product-demo.mp4)
+[Download the original full-resolution MP4 (1440 × 1080, 44 seconds)](https://github.com/dot-create/WhatsApp-Restaurant-Ordering/raw/refs/heads/main/assets/product-demo.mp4)
 
 ## Business problem and solution
 
